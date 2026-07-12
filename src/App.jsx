@@ -1,46 +1,65 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 import Header from './component/Header'
 import Body from './component/Body'
-import RestaurantCard from './component/RestaurantCard'
-import {res} from "./Data"
-
-function App() {
-
-   const [listRes, setListRes] = useState(res)
-
-  const handleReset = () => {
-    const filtered = res.filter((item) => item.itemPrice > 200) // filter original, not state
-    setListRes(filtered)
-  }
-
-  
+import {createBrowserRouter,RouterProvider , Outlet} from "react-router-dom";
+import Spinner from './component/Spinner'
+import About from './component/About'
+import Contact from './component/Contact'
+import Error from './component/Error'
+import RestaurantMenu from './component/RestaurantMenu'
+import Cart from "./Utils/Cart"
 
 
-
-  return (
-   <div >
+const AppLayout =()=>{
+  return(
+<div >
 <Header/>
-<Body/>
-
-  <div className=' m-3 cursor-pointer'><button onClick={handleReset} >Top Rated button</button></div>
-
-<div className='flex flex-row flex-wrap '>
-{
-listRes.map((item)=>(
-  <RestaurantCard key={item.id} resData={item} />
-))
-
-}
-</div>
-
-
-
-   </div>
+<Outlet/>
+  </div>
   )
+}
+const appRouter= createBrowserRouter([
+{
+  path:"/",
+element:<AppLayout/>,
+
+children:[
+{
+  path:"/",
+  element:<Body/>
+
+},
+
+{
+path:"/about",
+element:<About/>
+},
+{
+  path:"/contact",
+  element:<Contact/>
+},
+{
+  path:"/restaurants",
+  element:<RestaurantMenu/>
+},
+{
+  path:"/cart",
+  element:<Cart/>
+}
+
+],
+errorElement: <Error/>
+
+},
+
+
+])
+function App() {
+  return <RouterProvider router={appRouter}/>
 }
 
 export default App
